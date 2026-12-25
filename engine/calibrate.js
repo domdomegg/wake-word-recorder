@@ -1,6 +1,6 @@
-// Prepare the official model for more training. Its file has the batch norms folded away, and training from that directly goes badly: each batch norm would start by rescaling everything.
+// Prepare the starting model for more training. Its file has the batch norms folded away, and training from that directly goes badly: each batch norm would start by rescaling everything.
 // So give each one the mean and spread it really sees in this person's own training batches, and adjust its gamma and beta to cancel out. The answers stay the same, and training starts gently.
-// It has to be measured on the real batches: doing it once, on general sounds, caught far fewer faint wakes (../NOTES.md).
+// It has to be measured on the real batches: doing it once, on general sounds, caught far fewer faint wakes.
 ((root) => {
 	const C = 64,
 		KS = [[3], [5, 9], [7, 13], [9, 15], [17]],

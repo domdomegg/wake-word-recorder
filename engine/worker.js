@@ -28,7 +28,7 @@ const load = async () =>
 	(engine ||= {
 		fe: await Features.create(await get('features.wasm')),
 		wasm: await get('nabu.wasm'),
-		start: JSON.parse(new TextDecoder().decode(await get('../data/start.json'))).weights,
+		start: await get('../data/start.tflite'), // domdomegg-nabu
 		listen: new Float32Array((await get('../data/listen.bin')).buffer),
 		template: await get('../data/template.tflite'),
 	});
@@ -77,13 +77,9 @@ onmessage = async ({ data: q }) => {
 					last = performance.now();
 					post('progress', { phase: 'prepare', done: r.value, total: 1 });
 				}
-			const tr = new Trainer(
-				await newNet(engine.start ? new Float32Array((await get('../data/' + engine.start)).buffer) : Tflite.read(engine.template)),
-				pools,
-				o,
-			);
+			const tr = new Trainer(await newNet(Tflite.read(engine.start)), pools, o);
 			if (q.resume) tr.load(q.resume);
-			else if (!engine.start) tr.calibrate();
+			else tr.calibrate();
 			const from = tr.done,
 				t1 = performance.now();
 			let loss = 0;

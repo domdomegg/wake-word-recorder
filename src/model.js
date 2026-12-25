@@ -37,7 +37,7 @@ const vault = {
 	set: (k, v) => vault.go((s) => s.put(v, k)),
 	del: (k) => vault.go((s) => s.delete(k)),
 };
-const VERSION = 3,
+const VERSION = 4,
 	signature = (cs) => cs.map((c) => c.id + ':' + c.pcm.length).join('|') + '#' + VERSION + JSON.stringify(TRAIN_OPTIONS),
 	stopWorker = () => {
 		worker?.terminate();

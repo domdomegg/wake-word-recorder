@@ -15,15 +15,21 @@ Say 30 short phrases, and the page trains a model on them in your browser. You c
 
 ## How well does it work?
 
-In one home, on everyday "Okay Nabu"s from the person who recorded the 30 phrases, it caught about 95%. The standard model caught 74%.
+Share of 66 real everyday "Okay Nabu"s caught on Voice PEs at home, all from one person:
 
-It also wakes by mistake more often: about once every 4 hours of non-stop speech, against once every 14.
+| Standard Okay Nabu | domdomegg-nabu | Made with this page |
+|---|---|---|
+| 38% | 65% | **81%** |
 
-**This is new, and has only been measured with one person's voice.** It hasn't been tested on phones or in Safari yet, or with phrases that aren't in English. If you try it, [tell me how it went](https://github.com/domdomegg/wake-word-recorder/issues).
+All three were set to the same false wake rate: one every 2 hours of non-stop public speech. The last column is the average of six models, each trained on about 30 of that person's phrases. The page starts from domdomegg-nabu, which had never heard their voice.
+
+At the usual cutoff (0.85), a model from this page wakes by mistake about once every 7 hours in the same speech test. The standard one does about once every 14.
+
+**This is new, and has only been measured in one home.** It hasn't been tested on phones or in Safari yet, or with phrases that aren't in English. If you try it, [tell me how it went](https://github.com/domdomegg/wake-word-recorder/issues).
 
 ## How it works
 
-- [`engine/`](engine) runs and trains the model, in WebAssembly. It starts from the official okay_nabu 20241226.3 by Kevin Ahrendt.
+- [`engine/`](engine) runs and trains the model, in WebAssembly. It starts from [domdomegg-nabu](https://github.com/domdomegg/domdomegg-nabu), which is based on the official okay_nabu 20241226.3 by Kevin Ahrendt.
 - Each recording is copied many times with different speeds, echoes, noise and volume. The rest of what you say teaches it what to ignore.
 - [`data/background.bin`](LICENCES.md) has the speech, sound-alikes and noise it learns not to wake up for.
 

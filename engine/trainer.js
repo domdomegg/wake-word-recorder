@@ -1,7 +1,7 @@
 // Turns prepared clips plus the background set into a personal model. Based on the blog post's recipe: each batch of 128 is about 10% wake words, 50% sound-alikes and 25% general
 // background, plus 20% your other speech when there is any (shares are scaled to fit). Negatives count 50x (150x for your other speech and sound-alikes).
-// Changes from that recipe, all measured (../NOTES.md): starts from the official model with its batch norms set for these clips, 1,000 steps at 5e-5, 10 copies of each clip and speed,
-// 10% wake words instead of 6%, the finished weights are the average over the second half of training, and the output is shifted so 0.85 is a sensible cutoff.
+// Changes from that recipe, all measured: starts from domdomegg-nabu with its batch norms set for these clips, 1,000 steps at 5e-5, 10 copies of each clip and speed,
+// 10% wake words instead of 6%, the finished weights are the average over the second half of training. The output can be shifted if 0.85 isn't a sensible cutoff: from the official model it needed 1.0.
 ((root) => {
 	const F = 161,
 		MEL = 40,
@@ -17,7 +17,7 @@
 		seed: 1,
 		mix: { pos: 10, neg: 20, alike: 50, speech: 25 },
 		negWeight: 50,
-		shift: 1.0,
+		shift: 0,
 		average: 0.5,
 	};
 	class Pool {
@@ -80,7 +80,7 @@
 			speech = Pool.of(h.rows, take(h.speech * h.rows * MEL));
 		return { alike, speech, bank: { rirs: sound(h.rirs), noises: sound(h.noises) } };
 	}
-	// The finished model as a .tflite file. SHIFT moves the output so the Voice PE's usual threshold (0.85) fits: measured, see ../NOTES.md
+	// The finished model as a .tflite file. SHIFT moves the output so the Voice PE's usual threshold (0.85) fits
 	function finish(tr, template) {
 		const c = tr.calibration(),
 			ranges = new Float32Array(24),
@@ -178,7 +178,7 @@
 		result() {
 			return this.sum ? Float32Array.from(this.sum, (v) => v / this.k) : this.net.weights;
 		}
-		// call once before the first step, when starting from the official file
+		// call once before the first step, as the starting file has them folded away
 		calibrate() {
 			const was = this.u.state,
 				X = [];

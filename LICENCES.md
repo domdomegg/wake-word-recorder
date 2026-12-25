@@ -8,7 +8,7 @@ Apache-2.0 (full text in LICENSE-APACHE-2.0.txt):
 - Roboto (roboto-fontface 0.10.0), cut down to Latin and Cyrillic characters
 - jsQR 1.4.0, https://github.com/cozmo/jsQR (engine/qr.js)
 - TensorFlow Lite Micro audio frontend, as packaged in pymicro-features 2.0.2, https://github.com/rhasspy/pymicro-features (engine/features.wasm, compiled unchanged)
-- okay_nabu 20241226.3 by Kevin Ahrendt, https://github.com/kahrendt/microWakeWord (data/template.tflite, unchanged; data/listen.bin, which checks that each recording sounds like "Okay Nabu", was fine-tuned from it with public recordings and synthetic voices)
+- okay_nabu 20241226.3 by Kevin Ahrendt, https://github.com/kahrendt/microWakeWord (data/template.tflite, unchanged; data/start.tflite is domdomegg-nabu, https://github.com/domdomegg/domdomegg-nabu, which was fine-tuned from it; data/listen.bin, which checks that each recording sounds like "Okay Nabu", was fine-tuned from it with public recordings and synthetic voices)
 - Room echoes from OpenSLR 28, https://www.openslr.org/28/ (data/background.bin)
 
 Sounds in data/background.bin, stored as audio features or 8-bit audio:

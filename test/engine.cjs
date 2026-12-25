@@ -1,5 +1,6 @@
-// The training engine on made-up data: training from the official model has to learn.   node test/engine.cjs
-const fs = require('fs'),
+// The training engine on made-up data: training from the starting model has to learn.   node test/engine.cjs
+const crypto = require('crypto'),
+	fs = require('fs'),
 	path = require('path'),
 	root = path.join(__dirname, '..');
 const { Nabu } = require('../engine/nabu.js'),
@@ -16,7 +17,8 @@ const check = (name, pass, extra) => {
 	const net = await Nabu.create(fs.readFileSync(root + '/engine/nabu.wasm')),
 		size = 6440,
 		batch = 32;
-	net.weights = Tflite.read(template);
+	const start = new Uint8Array(fs.readFileSync(root + '/data/start.tflite'));
+	net.weights = Tflite.read(start);
 	// Each example is smooth noise. Wake words have an extra rising band
 	const x = new Float32Array(batch * size),
 		y = new Float32Array(batch),
@@ -34,5 +36,11 @@ const check = (name, pass, extra) => {
 		losses.at(-1) < losses[0] / 2 && losses.every(Number.isFinite),
 		`${losses[0].toFixed(3)} to ${losses.at(-1).toFixed(3)}`,
 	);
+	check(
+		'the comparison is with the official okay_nabu 20241226.3',
+		crypto.createHash('sha256').update(template).digest('hex') === 'd89128c4d16a72de429119fb2254ce46649553c2a24f5dd840175c80d7b9d094',
+		'',
+	);
 	check('the official model is valid', Tflite.valid(template, template), '');
+	check('the starting model is valid', Tflite.valid(start, template), '');
 })();
