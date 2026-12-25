@@ -1,0 +1,21 @@
+{
+  "name": "wake-word-recorder",
+  "version": "1.0.0",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "start": "npm run build && npx --yes http-server dist -p 8080 -c-1",
+    "test": "node test/check-text.cjs && node test/engine.cjs"
+  },
+  "devDependencies": {
+    "@home-assistant/webawesome": "3.15.0-ha.1",
+    "@lit/context": "1.1.6",
+    "@lit/reactive-element": "2.1.2",
+    "@mdi/js": "7.4.47",
+    "esbuild": "0.28.2",
+    "home-assistant-js-websocket": "9.11.0",
+    "lit": "3.3.3",
+    "memoize-one": "6.0.0"
+  }
+}
