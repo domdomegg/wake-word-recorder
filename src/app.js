@@ -46,7 +46,10 @@ const actions = (B) =>
 let shown = '';
 function view(key, ...nodes) {
 	const v = $('#view'),
-		h = nodes.flat().find((n) => n?.tagName === 'H1');
+		h = nodes
+			.flat()
+			.map((n) => (n?.tagName === 'H1' ? n : n?.querySelector?.('.head > h1')))
+			.find(Boolean);
 	const L = nodes.flat().filter(Boolean),
 		B = L.filter((n) => n.tagName === 'HA-BUTTON');
 	v.replaceChildren(...L.filter((n) => !B.includes(n)), ...(B.length ? [actions(B)] : []));
@@ -667,8 +670,7 @@ function hub() {
 	if (!all().length && people.length < 2)
 		return view(
 			'intro',
-			globalThis.remoteOn || LANGS.length < 2 ? null : langs(),
-			el('h1', {}, t('introTitle')),
+			el('div', { class: 'head' }, el('h1', {}, t('introTitle')), globalThis.remoteOn || LANGS.length < 2 ? null : langs()),
 			P_('introText', { n: ENOUGH }),
 			muted(t(DONATE_API ? 'introLocal' : 'introPrivate')),
 			btn(t('start'), go, 'main', 'mdiMicrophone', 'big'),
@@ -843,7 +845,13 @@ const menu = [
 			dialog(
 				t('credits'),
 				'',
-				TEXT.creditsText.map((c) => el('p', {}, c)),
+				TEXT.creditsText.map((c) =>
+					el(
+						'p',
+						{},
+						[c].flat().map((x) => (x.href ? el('a', { class: 'link', href: x.href, target: '_blank', rel: 'noopener' }, x.text) : x)),
+					),
+				),
 				[btn(t('close'), shut, 'main')],
 			),
 		() => true,

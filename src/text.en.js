@@ -13,13 +13,13 @@ const LANG = globalThis.TR?.lang || 'en',
 		undo: 'Undo',
 		close: 'Close',
 		// first page
-		introTitle: 'Make your own “Okay Nabu”',
+		introTitle: 'Train your “Okay Nabu”',
 		introText:
 			'Say {n} short phrases, such as “Okay Nabu, turn on the lights”. It takes about 5 minutes. This page then trains a wake word model on your voice, and you can try it before you install it.',
 		introPrivate: 'Your voice stays in this browser.',
 		introLocal: 'Your recordings stay fully local, unless you choose to donate them to the community',
-		introPhone: 'Recording from across the room? Another device can show you the phrases.',
-		introPhoneLink: 'How it works',
+		introPhone: 'Recording from across the room?',
+		introPhoneLink: 'Show phrases on another device',
 		start: 'Start',
 		// batches
 		close_: 'Nearby',
@@ -203,6 +203,11 @@ const LANG = globalThis.TR?.lang || 'en',
 		deletedAll: 'Everything deleted.',
 		credits: 'Credits',
 		creditsText: [
+			[
+				'Created by Adam Jones (domdomegg), with ',
+				{ text: 'source available on GitHub', href: 'https://github.com/domdomegg/wake-word-recorder' },
+				'.',
+			],
 			'The sound after each phrase is the Home Assistant Voice Preview Edition’s own. © 2024 Clayton Charles Tapp (cctaudio.com), licensed CC BY 4.0 (creativecommons.org/licenses/by/4.0), converted to AAC.',
 			'Training also uses speech from LibriSpeech (CC BY 4.0, openslr.org/12), made-up voices based on LibriTTS-R (CC BY 4.0, openslr.org/141), and noises and room echoes from OpenSLR 28 (Apache 2.0).',
 			'Buttons and other parts of the page are Home Assistant’s, licensed Apache 2.0. This isn’t an official Home Assistant page.',
